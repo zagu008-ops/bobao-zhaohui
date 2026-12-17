@@ -1,0 +1,201 @@
+/* 柏宝书动态召回 - 手机端优先样式 (已针对 390px 窄屏优化，无横向溢出) */
+
+.bdr-panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bdr-panel *,
+.bdr-panel *::before,
+.bdr-panel *::after {
+    box-sizing: border-box;
+}
+
+.bdr-section {
+    padding: 10px 8px;
+    border-top: 1px solid rgba(128, 128, 128, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bdr-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 36px;
+}
+
+.bdr-label {
+    font-weight: 500;
+    flex: 0 0 auto;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.bdr-row > .bdr-label {
+    flex: 1 1 140px;
+}
+
+.bdr-hint {
+    font-size: 12px;
+    opacity: 0.78;
+    margin: 0;
+    word-break: break-word;
+}
+
+.bdr-control {
+    flex: 0 1 160px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.bdr-select,
+.bdr-input,
+.bdr-textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    background: rgba(0, 0, 0, 0.14);
+    color: inherit;
+    font-size: 13px;
+}
+
+.bdr-textarea {
+    min-height: 64px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.bdr-btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+
+.bdr-btn {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    background: rgba(128, 128, 128, 0.16);
+    color: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    touch-action: manipulation;
+}
+
+.bdr-btn:active {
+    opacity: 0.8;
+}
+
+.bdr-status-card {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.1);
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    word-break: break-word;
+}
+
+.bdr-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bdr-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    background: rgba(128, 128, 128, 0.14);
+    max-width: 100%;
+    word-break: break-word;
+}
+
+.bdr-badge--ok {
+    border-color: rgba(64, 180, 110, 0.55);
+    background: rgba(64, 180, 110, 0.16);
+}
+
+.bdr-badge--warn {
+    border-color: rgba(215, 160, 50, 0.6);
+    background: rgba(215, 160, 50, 0.16);
+}
+
+.bdr-hit-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bdr-hit-item {
+    padding: 6px 8px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.12);
+    border-left: 3px solid rgba(120, 175, 240, 0.7);
+    font-size: 12px;
+    word-break: break-word;
+}
+
+.bdr-hit-meta {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+/* 390px 及以下窄屏手机自适应：控件全宽、按钮单列不挤压 */
+@media (max-width: 390px) {
+    .bdr-section {
+        padding: 8px 6px;
+    }
+
+    .bdr-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .bdr-row > .bdr-label {
+        flex: 0 0 auto;
+    }
+
+    .bdr-row--inline {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .bdr-row--inline > .bdr-label {
+        flex: 1 1 0;
+    }
+
+    .bdr-control {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .bdr-btn-group {
+        grid-template-columns: 1fr;
+    }
+}

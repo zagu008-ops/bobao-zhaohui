@@ -1,0 +1,15 @@
+{
+  "display_name": "柏宝书动态召回",
+  "loading_order": 200,
+  "requires": [],
+  "optional": [
+    "ST-BaiBai-Book"
+  ],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "baibao-dynamic-recall",
+  "version": "1.0.3",
+  "homePage": "",
+  "generate_interceptor": "bbs_dynamicRecallInterceptor",
+  "auto_update": false
+}
